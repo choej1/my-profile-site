@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>최정원 - 브랜드 총괄</title>
+
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS v4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* 스크롤 애니메이션 */
+        [data-animate] {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        [data-animate].show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 섹션 여백 */
+        section {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-black">
+    <!-- 네비게이션 -->
+    <nav class="sticky top-0 z-50 bg-white border-b border-gray-300">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2 hover:opacity-70 transition-opacity">
+                <div class="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white font-bold text-xs">
+                    JW
+                </div>
+                <span class="hidden sm:inline font-semibold text-black text-sm">최정원</span>
+            </a>
+
+            <!-- 데스크탑 메뉴 -->
+            <div class="hidden md:flex gap-12">
+                <a href="#hero" class="nav-link text-sm text-gray-700 hover:text-black transition-colors">홈</a>
+                <a href="#about" class="nav-link text-sm text-gray-700 hover:text-black transition-colors">소개</a>
+                <a href="#experience" class="nav-link text-sm text-gray-700 hover:text-black transition-colors">경험</a>
+                <a href="#projects" class="nav-link text-sm text-gray-700 hover:text-black transition-colors">프로젝트</a>
+                <a href="#contact" class="nav-link text-sm text-gray-700 hover:text-black transition-colors">연락처</a>
+            </div>
+
+            <!-- 모바일 햄버거 버튼 -->
+            <button id="hamburgerBtn" class="md:hidden flex flex-col gap-1 focus:outline-none">
+                <span class="hamburger-line w-6 h-0.5 bg-black transition-all"></span>
+                <span class="hamburger-line w-6 h-0.5 bg-black transition-all"></span>
+                <span class="hamburger-line w-6 h-0.5 bg-black transition-all"></span>
+            </button>
+        </div>
+
+        <!-- 모바일 메뉴 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-300">
+            <div class="container mx-auto px-6 py-4 flex flex-col gap-3">
+                <a href="#hero" class="nav-link text-sm text-gray-700 hover:text-black">홈</a>
+                <a href="#about" class="nav-link text-sm text-gray-700 hover:text-black">소개</a>
+                <a href="#experience" class="nav-link text-sm text-gray-700 hover:text-black">경험</a>
+                <a href="#projects" class="nav-link text-sm text-gray-700 hover:text-black">프로젝트</a>
+                <a href="#contact" class="nav-link text-sm text-gray-700 hover:text-black">연락처</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 섹션 -->
+    <section id="hero" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- 좌측: 텍스트 -->
+                <div class="space-y-12" data-animate>
+                    <!-- 통계 -->
+                    <div class="flex gap-12">
+                        <div>
+                            <p class="text-4xl font-bold text-black">10+</p>
+                            <p class="text-sm text-gray-600 mt-2">경력 연수</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-black">50+</p>
+                            <p class="text-sm text-gray-600 mt-2">파트너십</p>
+                        </div>
+                    </div>
+
+                    <!-- 메인 텍스트 -->
+                    <div>
+                        <h1 class="text-7xl lg:text-8xl font-light text-black mb-6">
+                            Hello
+                        </h1>
+                        <p class="text-lg text-gray-700 font-light">
+                            I'm a strategic brand leader with 10+ years of experience
+                        </p>
+                    </div>
+
+                    <!-- CTA -->
+                    <div class="flex items-center gap-6">
+                        <a href="#about" class="text-sm font-semibold text-black hover:opacity-70 transition-opacity flex items-center gap-2">
+                            Scroll down →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 우측: 이미지 -->
+                <div class="flex justify-center lg:justify-end" data-animate style="transition-delay: 0.1s;">
+                    <div class="w-full max-w-sm aspect-square bg-gray-300 rounded-lg overflow-hidden shadow-lg">
+                        <img src="https://via.placeholder.com/500x500/d3d3d3/888888?text=Profile" alt="최정원" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About 섹션 -->
+    <section id="about" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-5xl font-light text-black mb-16 text-center" data-animate>About Me</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+                <!-- 컬럼 1: 소개 텍스트 -->
+                <div class="space-y-6" data-animate style="transition-delay: 0.1s;">
+                    <h3 class="text-xl font-semibold text-black">Strategic Brand Leader</h3>
+                    <p class="text-gray-700 leading-relaxed text-sm">
+                        스크럽 대디 한국 운영 총괄로서 혁신적인 제품과 브랜드를 시장에 성공적으로 정착시키고 있습니다.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed text-sm">
+                        마케팅, 사업 개발, 팀 관리에 걸쳐 다양한 경험을 갖추고 있으며, 데이터 기반 의사결정으로 지속적인 성장을 이루어내고 있습니다.
+                    </p>
+                </div>
+
+                <!-- 컬럼 2: 통계 + 이미지 -->
+                <div class="space-y-8" data-animate style="transition-delay: 0.2s;">
+                    <div class="bg-white p-8 rounded-lg border border-gray-300">
+                        <p class="text-5xl font-bold text-black mb-2">120%</p>
+                        <p class="text-sm text-gray-600">
+                            Growth in brand engagement and market presence
+                        </p>
+                    </div>
+                    <div class="w-full aspect-square bg-gray-300 rounded-lg overflow-hidden">
+                        <img src="https://via.placeholder.com/300x300/d3d3d3/888888?text=Team" alt="팀" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- 컬럼 3: 특징 목록 -->
+                <div class="space-y-6" data-animate style="transition-delay: 0.3s;">
+                    <div class="flex gap-4">
+                        <div class="w-6 h-6 bg-black rounded-full flex-shrink-0 flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-black text-sm">브랜드 전략</p>
+                            <p class="text-gray-600 text-sm mt-1">마켓 인사이트 기반의 차별화 전략</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-6 h-6 bg-black rounded-full flex-shrink-0 flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-black text-sm">팀 리더십</p>
+                            <p class="text-gray-600 text-sm mt-1">조직 역량 강화와 성과 극대화</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-6 h-6 bg-black rounded-full flex-shrink-0 flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-black text-sm">운영 효율화</p>
+                            <p class="text-gray-600 text-sm mt-1">프로세스 최적화와 성과 개선</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 프로젝트 섹션 -->
+    <section id="projects" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-5xl font-light text-black mb-16 text-center" data-animate>Latest Works</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group cursor-pointer" data-animate style="transition-delay: 0.1s;">
+                    <div class="w-full aspect-square bg-gray-300 rounded-lg overflow-hidden mb-4">
+                        <img src="https://via.placeholder.com/400x400/d3d3d3/888888?text=Project1" alt="프로젝트" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <h3 class="font-semibold text-black text-sm">Project One</h3>
+                    <p class="text-gray-600 text-xs mt-1">Brand Strategy</p>
+                </div>
+
+                <div class="group cursor-pointer" data-animate style="transition-delay: 0.2s;">
+                    <div class="w-full aspect-square bg-gray-300 rounded-lg overflow-hidden mb-4">
+                        <img src="https://via.placeholder.com/400x400/d3d3d3/888888?text=Project2" alt="프로젝트" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <h3 class="font-semibold text-black text-sm">Project Two</h3>
+                    <p class="text-gray-600 text-xs mt-1">Market Launch</p>
+                </div>
+
+                <div class="group cursor-pointer" data-animate style="transition-delay: 0.3s;">
+                    <div class="w-full aspect-square bg-gray-300 rounded-lg overflow-hidden mb-4">
+                        <img src="https://via.placeholder.com/400x400/d3d3d3/888888?text=Project3" alt="프로젝트" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <h3 class="font-semibold text-black text-sm">Project Three</h3>
+                    <p class="text-gray-600 text-xs mt-1">Digital Agency</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 경험 섹션 -->
+    <section id="experience" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-5xl font-light text-black mb-16 text-center" data-animate>Experience</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- 왼쪽: 타이틀 -->
+                <div data-animate style="transition-delay: 0.1s;">
+                    <h3 class="text-4xl font-light text-black">
+                        Explore My<br/>Design<br/>Journey
+                    </h3>
+                    <p class="text-gray-600 mt-6 text-sm leading-relaxed">
+                        10년 이상의 브랜드 전략과 사업 개발 경험을 통해 혁신적인 솔루션을 제공하고 있습니다.
+                    </p>
+                </div>
+
+                <!-- 오른쪽: 경험 목록 -->
+                <div class="space-y-8" data-animate style="transition-delay: 0.2s;">
+                    <!-- 경험 1 -->
+                    <div class="pb-8 border-b border-gray-300">
+                        <h4 class="font-semibold text-black text-sm mb-2">Creative Minds, New York USA</h4>
+                        <p class="text-gray-600 text-xs mb-4">Brand Strategy Lead</p>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            마켓 리서치 및 전략 수립으로 브랜드 위상 강화
+                        </p>
+                        <div class="flex gap-2 mt-4">
+                            <span class="bg-black text-white text-xs px-3 py-1 rounded">Strategy</span>
+                            <span class="bg-black text-white text-xs px-3 py-1 rounded">Branding</span>
+                        </div>
+                    </div>
+
+                    <!-- 경험 2 -->
+                    <div class="pb-8 border-b border-gray-300">
+                        <h4 class="font-semibold text-black text-sm mb-2">Innovative Designs Inc, USA</h4>
+                        <p class="text-gray-600 text-xs mb-4">Operations Director</p>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            운영 효율화 및 팀 빌딩으로 조직 역량 극대화
+                        </p>
+                        <div class="flex gap-2 mt-4">
+                            <span class="bg-black text-white text-xs px-3 py-1 rounded">Operations</span>
+                            <span class="bg-black text-white text-xs px-3 py-1 rounded">Leadership</span>
+                        </div>
+                    </div>
+
+                    <!-- 경험 3 -->
+                    <div>
+                        <h4 class="font-semibold text-black text-sm mb-2">Scrub Daddy Korea, Seoul</h4>
+                        <p class="text-gray-600 text-xs mb-4">General Manager</p>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            한국 시장 진출 및 브랜드 안착, 매출 2배 성장 달성
+                        </p>
+                        <div class="flex gap-2 mt-4">
+                            <span class="bg-black text-white text-xs px-3 py-1 rounded">Growth</span>
+                            <span class="bg-black text-white text-xs px-3 py-1 rounded">Business Dev</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA 섹션 -->
+    <section class="py-20 bg-black text-white">
+        <div class="container mx-auto px-6 text-center" data-animate>
+            <h2 class="text-4xl font-light mb-6">
+                Let's Work Together
+            </h2>
+            <p class="text-gray-300 mb-8 text-sm max-w-2xl mx-auto">
+                새로운 프로젝트나 파트너십에 대해 이야기하고 싶으신가요? 언제든지 연락 주세요.
+            </p>
+            <a href="#contact" class="inline-block px-8 py-3 border border-white text-white hover:bg-white hover:text-black transition-colors text-sm font-semibold">
+                Get in Touch
+            </a>
+        </div>
+    </section>
+
+    <!-- 연락처 섹션 -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center" data-animate>
+            <h2 class="text-5xl font-light text-black mb-8">Contact</h2>
+            <a href="mailto:choek@example.com" class="text-xl font-light text-black hover:opacity-70 transition-opacity">
+                choek@example.com
+            </a>
+            <div class="mt-8 flex justify-center gap-4">
+                <button id="copyEmailBtn" class="px-6 py-2 bg-black text-white hover:opacity-80 transition-opacity text-sm font-semibold rounded">
+                    Copy Email
+                </button>
+                <div id="copyFeedback" class="hidden px-6 py-2 text-black text-sm font-semibold">
+                    Copied!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div>
+                    <p class="text-sm text-gray-400">© 2026 Jeong Won Choi</p>
+                </div>
+                <div class="flex gap-8">
+                    <a href="#hero" class="text-sm text-gray-400 hover:text-white transition-colors">Home</a>
+                    <a href="#about" class="text-sm text-gray-400 hover:text-white transition-colors">About</a>
+                    <a href="#experience" class="text-sm text-gray-400 hover:text-white transition-colors">Experience</a>
+                    <a href="#projects" class="text-sm text-gray-400 hover:text-white transition-colors">Projects</a>
+                </div>
+                <a href="mailto:choek@example.com" class="text-sm text-gray-400 hover:text-white transition-colors">
+                    choek@example.com
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 네비게이션 active 링크 업데이트
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('a.nav-link');
+            let currentSection = '';
+
+            sections.forEach(section => {
+                if (window.scrollY >= section.offsetTop - 200) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-black', 'font-semibold');
+                link.classList.add('text-gray-700');
+
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.remove('text-gray-700');
+                    link.classList.add('text-black', 'font-semibold');
+                }
+            });
+        }
+
+        // 스크롤 애니메이션 (Intersection Observer)
+        function initScrollAnimation() {
+            const animatedElements = document.querySelectorAll('[data-animate]');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            });
+
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        // 모바일 햄버거 메뉴
+        function initMobileMenu() {
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const hamburgerLines = document.querySelectorAll('.hamburger-line');
+
+            hamburgerBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                hamburgerLines[0].classList.toggle('rotate-45');
+                hamburgerLines[0].classList.toggle('translate-y-2');
+                hamburgerLines[1].classList.toggle('opacity-0');
+                hamburgerLines[2].classList.toggle('-rotate-45');
+                hamburgerLines[2].classList.toggle('-translate-y-2');
+            });
+
+            const mobileNavLinks = mobileMenu.querySelectorAll('a');
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    hamburgerLines[0].classList.remove('rotate-45', 'translate-y-2');
+                    hamburgerLines[1].classList.remove('opacity-0');
+                    hamburgerLines[2].classList.remove('-rotate-45', '-translate-y-2');
+                });
+            });
+        }
+
+        // 이메일 복사
+        function initCopyEmailBtn() {
+            const copyBtn = document.getElementById('copyEmailBtn');
+            const copyFeedback = document.getElementById('copyFeedback');
+            const email = 'choek@example.com';
+
+            copyBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(email);
+                    copyBtn.classList.add('hidden');
+                    copyFeedback.classList.remove('hidden');
+
+                    setTimeout(() => {
+                        copyBtn.classList.remove('hidden');
+                        copyFeedback.classList.add('hidden');
+                    }, 2000);
+                } catch (err) {
+                    console.error('복사 실패:', err);
+                }
+            });
+        }
+
+        // 부드러운 스크롤
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', () => {
+            initScrollAnimation();
+            initMobileMenu();
+            initCopyEmailBtn();
+            initSmoothScroll();
+            updateActiveNav();
+        });
+
+        window.addEventListener('scroll', () => {
+            updateActiveNav();
+        });
+    </script>
+</body>
+</html>
